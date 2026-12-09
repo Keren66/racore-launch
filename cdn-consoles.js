@@ -22,7 +22,7 @@ for(const l of ["zh","en"])Object.assign(I18N[l],{"zh":{"fus.kicker":"近期发�
   if(!host) return;
   const TAGMAP = {"新增":"new","优化":"opt","修复":"fix","New":"new","Improved":"opt","Fixed":"fix"};
   function render(){
-    const rel = (typeof UPDATES !== "undefined" && UPDATES && UPDATES[0]) ? UPDATES[0] : null;
+    const rel = (typeof UPDATES !== "undefined" && UPDATES) ? (UPDATES.find(u => u.product === "Fusion CDN" && /1\.1\.2/.test(u.title.zh)) || null) : null;
     if(!rel) return;
     const bullets = (rel.bullets && (rel.bullets[lang] || rel.bullets.zh)) || [];
     const buckets = {"new": [], "opt": [], "fix": []};

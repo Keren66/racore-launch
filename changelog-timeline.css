@@ -157,3 +157,9 @@ body #logList .log-body .log-lead{margin-bottom:8px}
 body #logList .log-detail-group{margin-top:24px}
 body #logList .log-detail-group h4{margin-bottom:8px}
 @media(max-width:700px){body #logList .log-body p+p{margin-top:8px}body #logList .log-body p+p:has(>.log-lead){margin-top:24px}}
+/* inline links inside changelog paragraphs (e.g. RacoreClaw quick start) */
+.log-body p a{color:#2563eb;text-decoration:underline;text-underline-offset:2px}
+.log-body p a:hover{color:#1d4ed8}
+/* Rail per item so every wrapped row gets its own connecting line (the single container line only covered row 1). */
+.log-timeline::before{display:none!important}
+.log-timeline button,.log-timeline button:hover,.log-timeline button[aria-selected=true]{background-image:linear-gradient(#DFE5EE,#DFE5EE)!important;background-repeat:no-repeat!important;background-size:100% 1px!important;background-position:0 83px!important}
