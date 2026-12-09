@@ -6,6 +6,7 @@
      date     "YYYY-MM" 或 "YYYY-MM-DD"，同时用作条目锚点 id
      type     "LAUNCH"(新产品发布) | "UPDATE"(能力更新) | "SOON"(预告)
      product  产品名（不翻译的保留英文）
+     short    {zh, en}  更新日志时间轴上的短标签
      title    {zh, en}  条目标题
      body     {zh:[段落…], en:[段落…]}  支持简单 HTML（<code> <strong>）
      bullets  {zh:[…], en:[…]}  可选，要点列表
@@ -14,9 +15,300 @@
    ============================================================ */
 const UPDATES = [
   {
+    date: "2026-12-09",
+    type: "UPDATE",
+    product: "Fusion CDN",
+    short: { zh: "融合 CDN 1.1.3", en: "Fusion CDN 1.1.3" },
+    title: { zh: "融合 CDN 1.1.3 版本发布：用户控制台上线「我的账单」，账单支持边缘计算", en: "Fusion CDN 1.1.3: My Bills in the user console, with edge compute billing" },
+    body: {
+      zh: [
+        "<strong class=\"log-lead\">用户控制台上线「我的账单」</strong>按量计费用户可在控制台查看账单列表、详情、资源清单与消费明细，在线支付，并导出 Excel / PDF；账单新增边缘计算计费项（CloudFront Functions、Lambda@Edge），按实际调用次数展示。",
+        "<strong class=\"log-lead\">与账单平台全面打通</strong>用户与分配绑定数据每小时自动同步到账单平台，支付状态实时回传；新增 AWS 分配映射管理。同时上线 6 项体验优化与 3 项问题修复。"
+      ],
+      en: [
+        "<strong class=\"log-lead\">My Bills arrives in the user console</strong>pay-as-you-go users can view the bill list, bill details, resource inventory and consumption lines, pay online, and export to Excel / PDF; bills now include edge compute items (CloudFront Functions and Lambda@Edge), shown as actual invocation counts.",
+        "<strong class=\"log-lead\">Fully connected to the billing platform</strong>user and distribution bindings sync to the billing platform every hour, payment status flows back in real time, and AWS distribution mapping can be managed in one place. Six improvements and three fixes ship with it."
+      ]
+    },
+    bullets: {
+      zh: [
+        "新增：用户控制台「我的账单」，支持账单列表、详情、资源清单、消费明细与在线支付，面向按量计费用户",
+        "新增：账单支持导出 Excel / PDF",
+        "新增：账单支持边缘计算计费项（CloudFront Functions、Lambda@Edge），按原始调用次数展示",
+        "新增：用户与分配绑定数据每小时自动同步到账单平台，支付状态回传",
+        "新增：AWS 分配映射管理，支持查询、补录、更正归属与变更记录",
+        "优化：导出 PDF 体积压缩 80% 以上，导出 Excel 列宽自适应",
+        "优化：加速域名列表支持按用户名、分配关键字搜索",
+        "优化：流量带宽统计中「回源带宽 / 流量」改称「未命中带宽 / 流量」",
+        "优化：账单资源清单新增释放时间；实付金额为 0 时显示「无需支付」",
+        "优化：账单详情加载失败时可一键重试",
+        "优化：运行异常告警覆盖更多场景，关键操作补充分级日志",
+        "修复：已删除的分配与域名查询不到监控数据",
+        "修复：域名开启 / 关闭时记录日志报错",
+        "修复：AWS 日志投递授权策略累计超出 20KB 限制导致投递失败"
+      ],
+      en: [
+        "New: My Bills in the user console, with the bill list, details, resource inventory, consumption lines and online payment for pay-as-you-go users",
+        "New: bills export to Excel / PDF",
+        "New: edge compute billing items (CloudFront Functions and Lambda@Edge), shown as raw invocation counts",
+        "New: user and distribution bindings sync to the billing platform every hour, with payment status sent back",
+        "New: AWS distribution mapping management — search, backfill, ownership correction and change history",
+        "Improved: exported PDFs are over 80% smaller, and Excel column widths fit their content",
+        "Improved: the acceleration domain list can be searched by username and distribution keyword",
+        "Improved: \"origin bandwidth / traffic\" in traffic statistics is renamed \"miss bandwidth / traffic\"",
+        "Improved: the bill resource inventory shows the release time, and a zero amount due shows \"No payment needed\"",
+        "Improved: a failed bill detail load can be retried in one click",
+        "Improved: runtime alerts cover more failure cases, and key operations log at graded levels",
+        "Fixed: deleted distributions and domains returned no monitoring data",
+        "Fixed: logging failed when a domain was enabled or disabled",
+        "Fixed: AWS log delivery failed once the accumulated authorization policy exceeded the 20 KB limit"
+      ]
+    },
+    link: null
+  },
+  {
+    date: "2026-12-09",
+    type: "UPDATE",
+    product: "Racore Billing",
+    short: { zh: "账单系统 1.1.3", en: "Billing 1.1.3" },
+    title: { zh: "账单系统 1.1.3：融合 CDN 出账管理上线", en: "Billing System 1.1.3: Fusion CDN billing management is live" },
+    body: {
+      zh: [
+        "<strong class=\"log-lead\">融合 CDN 出账管理上线</strong>计费管理后台新增「融合 CDN / 出账管理」模块，覆盖账单映射、计费配置、月度出账、用户账单、三维对比与告警风控，从用量到账单发布在一个后台完成。",
+        "<strong class=\"log-lead\">出账自动化</strong>每天自动释放上月资源，每月 4 日自动发布到期账单，推送失败每 5 分钟自动重试；开放接口支持签名验证、账单透传、三维对比与支付回调。"
+      ],
+      en: [
+        "<strong class=\"log-lead\">Fusion CDN billing management is live</strong>the billing back office gains a Fusion CDN / Billing module covering bill mapping, pricing configuration, monthly billing, customer bills, three-way comparison and alert risk control — from usage to a published bill in one place.",
+        "<strong class=\"log-lead\">Automated billing runs</strong>last month's resources are released daily, due bills publish automatically on the 4th of each month, and failed pushes retry every 5 minutes; the open API supports signature verification, bill pass-through, three-way comparison and payment callbacks."
+      ]
+    },
+    bullets: {
+      zh: [
+        "新增：账单映射，管理分配与渠道 UID 的对应关系、转移记录与资源释放 / 保留",
+        "新增：计费配置，支持流量 / 请求 / 特殊计费项、区域与时段价、折扣、税率、币种，草稿与定稿两阶段",
+        "新增：月度出账，支持快照、草稿覆盖与人工发布；每月 4 日自动发布到期账单",
+        "新增：用户账单，支持列表、详情、消费明细与汇总、成本毛利，导出 Excel / PDF，查看告警与支付状态",
+        "新增：三维对比，按分配与计费项对比用量、识别偏差并分析利润",
+        "新增：告警与风控，整单九项超量告警、告警重算与通知、规则组，以及调价 / 豁免处置",
+        "新增：开放接口，支持签名验证、账单透传、三维对比、支付回调与计费流量",
+        "优化：推送失败每 5 分钟自动重试，操作日志保留 180 天后自动清理",
+        "优化：金额展示统一为明细 8 位小数、汇总 2 位小数"
+      ],
+      en: [
+        "New: bill mapping for distribution-to-channel UID relationships, transfer history and resource release / retention",
+        "New: pricing configuration for traffic, request and special items, regional and time-of-day prices, discounts, tax rates and currencies, with draft and final stages",
+        "New: monthly billing with snapshots, draft overwrite and manual publishing; due bills publish automatically on the 4th of each month",
+        "New: customer bills with list, details, consumption lines and summaries, cost and gross margin, Excel / PDF export, and alert and payment status",
+        "New: three-way comparison of usage by distribution and billing item, with deviation detection and profit analysis",
+        "New: alerts and risk control — nine bill-level overage alerts, alert recalculation and notification, rule groups, and price-adjustment / waiver handling",
+        "New: an open API with signature verification, bill pass-through, three-way comparison, payment callbacks and billed traffic",
+        "Improved: failed pushes retry every 5 minutes, and operation logs are cleaned up after 180 days",
+        "Improved: amounts show 8 decimal places on line items and 2 on summaries"
+      ]
+    },
+    link: null
+  },
+  {
+    date: "2026-12-02",
+    type: "UPDATE",
+    product: "Racore Billing",
+    short: { zh: "账单系统更新", en: "Billing update" },
+    title: { zh: "账单系统：AWS 账单溢价配置、成本分摊优化，Racore 账单新增财务审核流程", en: "Billing System: AWS bill premium settings, refined cost allocation, and a finance review flow for Racore bills" },
+    body: {
+      zh: [
+        "<strong class=\"log-lead\">AWS 账单新增 AI 产品溢价配置</strong>支持汇总导出总账单各类产品的成本信息，成本分析新增 CMA 查询维度，CSP 分摊公式优化，未被消耗完的 CSP 成本会分摊到购买 Usage 上。",
+        "<strong class=\"log-lead\">Racore 账单新增财务审核流程</strong>审核通过后加盖公章，才可发送 Invoice 与付款通知单；Payment Notice 与 Invoice 样式同步优化，账单明细 Excel 导出新增 Region 统计表。微软账单同步上线月汇总排序与告警记录、邮件查询。"
+      ],
+      en: [
+        "<strong class=\"log-lead\">AWS bills now support premium settings for AI products</strong>the consolidated bill export includes a cost summary by product type, cost analysis adds a CMA query dimension, and the CSP allocation formula is refined so unconsumed CSP cost is allocated to the Usage that was purchased.",
+        "<strong class=\"log-lead\">Racore bills add a finance review flow</strong>an invoice and payment notice can be sent only after review and the official seal; the Payment Notice and Invoice layouts are polished, and the bill detail Excel export adds a Region summary sheet. Microsoft bills also gain sorting on the monthly summary and alert history with email search."
+      ]
+    },
+    bullets: {
+      zh: [
+        "AWS：新增 AI 产品溢价配置",
+        "AWS：汇总导出的总账单包含各类产品成本汇总信息",
+        "AWS：成本分析查询维度新增 CMA",
+        "AWS：CSP 分摊公式优化，未消耗完的 CSP 成本分摊到购买 Usage 上",
+        "AWS：未标记 CDN 标识的 Payer 统计邮件新增 CMA 信息",
+        "微软：月汇总新增排序功能",
+        "微软：告警新增告警记录与邮件查询",
+        "Racore：Payment Notice 与 Invoice 样式优化",
+        "Racore：新增财务审核流程，审核通过后加盖公章，并允许发送 Invoice 与付款通知单",
+        "Racore：账单明细 Excel 导出新增 Region 统计表"
+      ],
+      en: [
+        "AWS: premium settings for AI products",
+        "AWS: the consolidated bill export carries a cost summary by product type",
+        "AWS: CMA added as a cost analysis query dimension",
+        "AWS: refined CSP allocation, with unconsumed CSP cost allocated to the purchased Usage",
+        "AWS: the statistics email for Payers without a CDN flag now includes CMA",
+        "Microsoft: sorting on the monthly summary",
+        "Microsoft: alert history and email search for alerts",
+        "Racore: Payment Notice and Invoice layouts polished",
+        "Racore: a finance review flow; after approval the official seal is applied and the Invoice and payment notice can be sent",
+        "Racore: the bill detail Excel export adds a Region summary sheet"
+      ]
+    },
+    link: null
+  },
+  {
+    date: "2026-11-30",
+    type: "UPDATE",
+    product: "RacoreClaw",
+    short: { zh: "RacoreClaw 更新", en: "RacoreClaw update" },
+    title: { zh: "RacoreClaw 新版发布：桌面端 v0.5.21 与控制台 v0.0.29", en: "RacoreClaw update: Desktop v0.5.21 and Console v0.0.29" },
+    body: {
+      zh: [
+        "<strong class=\"log-lead\">桌面端 v0.5.21 与控制台 v0.0.29 发布</strong>近两周连接器、权限与网关能力持续升级：云端连接器支持 OAuth 授权并自动返回客户端，新增 Workspace Guard 工作空间文件访问权限，网关支持 openai-responses 协议，并新增 ECharts 图表渲染。",
+        "<strong class=\"log-lead\">快速开始</strong>在 <a href=\"https://racoreclaw.verycloud.cn/login\" target=\"_blank\" rel=\"noopener\">服务端</a>登录（支持账号密码或 Authentik 登录），再到<a href=\"https://racoreclaw.verycloud.cn/download\" target=\"_blank\" rel=\"noopener\">下载页</a>获取 macOS（Apple 芯片 / Intel）与 Windows（x64 / ARM64）客户端。"
+      ],
+      en: [
+        "<strong class=\"log-lead\">Desktop v0.5.21 and Console v0.0.29 are out</strong>over the past two weeks connectors, permissions and the gateway kept improving: cloud connectors support OAuth with an automatic return to the client, Workspace Guard controls file access, the gateway supports the openai-responses protocol, and ECharts charts now render in chat.",
+        "<strong class=\"log-lead\">Quick start</strong>sign in on the <a href=\"https://racoreclaw.verycloud.cn/login\" target=\"_blank\" rel=\"noopener\">server</a> (username/password or Authentik), then get the client for macOS (Apple silicon / Intel) and Windows (x64 / ARM64) from the <a href=\"https://racoreclaw.verycloud.cn/download\" target=\"_blank\" rel=\"noopener\">download page</a>."
+      ]
+    },
+    bullets: {
+      zh: [
+        "新增：桌面端云端连接器 OAuth 授权完成后自动返回客户端（deep-link）",
+        "新增：桌面端 Workspace Guard 工作空间文件访问权限、远程技能、PAT 连接器令牌绑定",
+        "新增：桌面端连接器「Try it」试用流程，全局 UI 视觉刷新，新增 Windows ARM 构建",
+        "新增：桌面端 ECharts 图表渲染，支持 openai-responses 协议，通知改为顶部居中",
+        "新增：控制台连接器支持用户级 OAuth2 授权，新增托管 Skills 管理",
+        "新增：控制台网关新增厂商路由精确转发与计费，模型协议新增 openai-responses",
+        "新增：控制台用户管理新增「钱包余额」列与「增加余额」入口",
+        "修复：订阅升级误报低于当前等级、Dashboard 积分统计、多个登录与授权回跳问题"
+      ],
+      en: [
+        "New: Desktop cloud-connector OAuth returns to the client automatically (deep link)",
+        "New: Desktop Workspace Guard for file access, remote skills and PAT connector token binding",
+        "New: Desktop \"Try it\" flow for connectors, a refreshed global UI and a Windows ARM build",
+        "New: Desktop ECharts rendering, the openai-responses protocol, and notifications moved to top centre",
+        "New: Console user-level OAuth2 for connectors and managed Skills management",
+        "New: Console gateway adds exact vendor routing with billing, and the openai-responses model protocol",
+        "New: Console wallet balance column and an add-balance action in user management",
+        "Fixed: a false \"below current plan\" message on subscription upgrade, Dashboard credit statistics, and several sign-in and authorization return issues"
+      ]
+    },
+    link: { href: "https://racoreclaw.verycloud.cn/changelog", zh: "查看 RacoreClaw 完整更新日志", en: "View the full RacoreClaw changelog" }
+  },
+  {
+    date: "2026-11-13",
+    type: "UPDATE",
+    product: "Racore Billing",
+    short: { zh: "账单系统更新", en: "Billing update" },
+    title: { zh: "账单系统：微软账单权限与导出调整，AWS 账单费用概览与 CDN 批量定价优化", en: "Billing System: role-aware Microsoft bill exports, clearer AWS cost overview and bulk CDN pricing" },
+    body: {
+      zh: [
+        "<strong class=\"log-lead\">微软账单按角色裁剪页面与导出</strong>项目管理移除「销售」列，账单明细与月汇总导出字段按角色裁剪，订阅管理新增渠道查询，支持筛选「未配置」。",
+        "<strong class=\"log-lead\">AWS 账单 4 项优化</strong>费用概览中的 AI 产品由编码改为具体模型名称，CDN 价格支持批量设置，新增非 CDN 类型 Payer 的 CloudFront 金额告警，工单对接用户标识由用户名改为邮箱。"
+      ],
+      en: [
+        "<strong class=\"log-lead\">Microsoft bills now tailor pages and exports by role</strong>the Sales column is removed from project management, bill detail and monthly summary exports are trimmed per role, and subscription management adds a channel query that can filter for \"not configured\".",
+        "<strong class=\"log-lead\">Four AWS bill improvements</strong>AI products in the cost overview show specific model names instead of codes, CDN prices can be set in bulk, CloudFront amount alerts cover non-CDN Payers, and tickets now identify users by email, which each user can update in their profile."
+      ]
+    },
+    bullets: {
+      zh: [
+        "微软：项目管理移除「销售」列",
+        "微软：账单明细、月汇总导出字段按角色裁剪",
+        "微软：订阅管理新增渠道查询，支持筛选「未配置」",
+        "AWS：费用概览中 AI 产品名称由编码优化为具体模型名称",
+        "AWS：CDN 价格新增支持批量设置",
+        "AWS：新增非 CDN 类型 Payer 的 CloudFront 金额告警",
+        "AWS：工单对接用户标识由用户名改为邮箱，并支持在个人信息中更新自己的邮箱"
+      ],
+      en: [
+        "Microsoft: the Sales column is removed from project management",
+        "Microsoft: bill detail and monthly summary exports are trimmed by role",
+        "Microsoft: subscription management adds a channel query, with a \"not configured\" filter",
+        "AWS: AI products in the cost overview show model names instead of codes",
+        "AWS: CDN prices can be set in bulk",
+        "AWS: CloudFront amount alerts for non-CDN Payers",
+        "AWS: tickets identify users by email instead of username, and users can update their own email in their profile"
+      ]
+    },
+    link: null
+  },
+  {
+    date: "2026-11-04",
+    type: "UPDATE",
+    product: "AI 网关",
+    short: { zh: "AI 网关更新", en: "AI Gateway update" },
+    title: { zh: "AI 网关：新增工单浮窗", en: "AI Gateway: a floating ticket widget" },
+    body: {
+      zh: [
+        "<strong class=\"log-lead\">AI 网关新增工单浮窗</strong>使用中遇到问题，可直接在界面内提交工单并跟进处理，无需离开当前工作流。"
+      ],
+      en: [
+        "<strong class=\"log-lead\">The AI Gateway gains a floating ticket widget</strong>raise and follow up a ticket right where you work, without leaving your current flow."
+      ]
+    },
+    bullets: {
+      zh: [
+        "新增：AI 网关工单浮窗"
+      ],
+      en: [
+        "New: a floating ticket widget in the AI Gateway"
+      ]
+    },
+    link: null
+  },
+  {
+    date: "2026-11-04",
+    type: "UPDATE",
+    product: "Racoder",
+    short: { zh: "Racoder 更新", en: "Racoder update" },
+    title: { zh: "Racoder：IDE 新增工单浮窗", en: "Racoder: a floating ticket widget in the IDE" },
+    body: {
+      zh: [
+        "<strong class=\"log-lead\">IDE 新增工单浮窗</strong>使用中遇到问题，可直接在界面内提交工单并跟进处理，无需离开当前工作流。"
+      ],
+      en: [
+        "<strong class=\"log-lead\">The IDE gains a floating ticket widget</strong>raise and follow up a ticket right where you work, without leaving your current flow."
+      ]
+    },
+    bullets: {
+      zh: [
+        "新增：IDE 内工单浮窗"
+      ],
+      en: [
+        "New: a floating ticket widget in the IDE"
+      ]
+    },
+    link: null
+  },
+  {
+    date: "2026-11-02",
+    type: "UPDATE",
+    product: "Racore Billing",
+    short: { zh: "账单系统更新", en: "Billing update" },
+    title: { zh: "账单系统：AI 账单分析与问题反馈通道上线", en: "Billing System: AI bill analysis and an in-app issue feedback channel" },
+    body: {
+      zh: [
+        "<strong class=\"log-lead\">AI 账单分析与问题反馈通道上线</strong>账单页面新增工单浮窗，使用中遇到的账单问题可直接提交反馈，由运营跟进处理，无需切换到其他渠道。"
+      ],
+      en: [
+        "<strong class=\"log-lead\">AI bill analysis and an issue feedback channel are live</strong>a floating ticket widget on billing pages lets you submit bill questions in place and have them followed up by operations, without switching channels."
+      ]
+    },
+    bullets: {
+      zh: [
+        "新增：AI 账单分析",
+        "新增：账单页面工单浮窗，直接提交问题反馈"
+      ],
+      en: [
+        "New: AI bill analysis",
+        "New: a floating ticket widget on billing pages for submitting feedback in place"
+      ]
+    },
+    link: null
+  },
+  {
     date: "2026-10-23",
     type: "UPDATE",
     product: "Fusion CDN",
+    short: { zh: "融合 CDN 1.1.2", en: "Fusion CDN 1.1.2" },
     title: { zh: "融合 CDN 1.1.2 版本发布：Cloudflare 渠道全面接入", en: "Fusion CDN 1.1.2: Cloudflare channel support, TLS 1.3 and a new logging stack" },
     body: {
       zh: [
@@ -68,6 +360,7 @@ const UPDATES = [
     date: "2026-10-19",
     type: "LAUNCH",
     product: "Racore Billing",
+    short: { zh: "账单系统 v0.1", en: "Billing v0.1" },
     title: { zh: "账单系统：通用出账标准接口 v0.1 对外开放", en: "Billing System: the Universal Billing Standard API v0.1 is open" },
     body: {
       zh: [
@@ -105,6 +398,7 @@ const UPDATES = [
     date: "2026-09-11",
     type: "LAUNCH",
     product: "RacoreClaw",
+    short: { zh: "RacoreClaw", en: "RacoreClaw" },
     title: { zh: "RacoreClaw 桌面智能体客户端发布", en: "RacoreClaw, the agentic desktop client, is live" },
     body: {
       zh: [
@@ -140,6 +434,7 @@ const UPDATES = [
     date: "2026-09",
     type: "LAUNCH",
     product: "Fusion CDN Platform",
+    short: { zh: "融合 CDN 平台", en: "Fusion CDN Platform" },
     title: { zh: "融合 CDN 平台正式发布", en: "Fusion CDN Platform is live" },
     body: {
       zh: [
@@ -175,6 +470,7 @@ const UPDATES = [
     date: "2026-09",
     type: "LAUNCH",
     product: "Racore CDN CLI",
+    short: { zh: "CDN CLI", en: "CDN CLI" },
     title: { zh: "Racore CDN CLI 发布", en: "Racore CDN CLI is live" },
     body: {
       zh: [
@@ -208,6 +504,7 @@ const UPDATES = [
     date: "2026-08",
     type: "LAUNCH",
     product: "Racoder",
+    short: { zh: "Racoder IDE", en: "Racoder IDE" },
     title: { zh: "Racoder 智能体 IDE 发布", en: "Racoder, the Agentic IDE, is live" },
     body: {
       zh: [
@@ -243,6 +540,7 @@ const UPDATES = [
     date: "TBD",
     type: "SOON",
     product: "",
+    short: { zh: "更多产品", en: "Coming soon" },
     title: { zh: "下一个产品，研发中", en: "The next product, in the lab" },
     body: {
       zh: ["Racore 实验室的下一个产品，将在这里率先公布。关注本页，或告诉我们你期待什么。"],
